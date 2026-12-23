@@ -1,0 +1,48 @@
+{
+  "name": "@3dstudio/ai-render-mcp",
+  "version": "1.0.0",
+  "description": "Photoreal architectural renders from a SketchUp, Revit, Archicad, Rhino or 3ds Max view, a sketch, a room photo or a floor plan. A stdio bridge to the hosted 3Dstudio.co AI Render MCP server (sign in with OAuth).",
+  "mcpName": "co.3dstudio.app/ai-render",
+  "bin": {
+    "3dstudio-ai-render-mcp": "bin/index.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "mcp-remote": "0.19.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "architecture",
+    "architectural-visualization",
+    "archviz",
+    "rendering",
+    "ai-render",
+    "sketchup",
+    "revit",
+    "archicad",
+    "rhino",
+    "3ds-max",
+    "interior-design",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://3dstudio.co/tools/ai-render/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samkostabi/3dstudio-ai-render-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/samkostabi/3dstudio-ai-render-mcp/issues"
+  },
+  "author": "3DST OÜ (https://3dstudio.co)",
+  "license": "MIT"
+}
