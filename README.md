@@ -4,7 +4,6 @@ Photoreal architectural renders inside your AI assistant. Send a SketchUp, Revit
 photo or a floor plan, and get a render back. Then change it, relight it, show another angle, or animate it.
 
 - Hosted MCP server: `https://app.3dstudio.co/api/mcp/auth` (streamable HTTP, OAuth 2.1 with PKCE, scope `render`)
-- npm package: [`@3dstudio/ai-render-mcp`](https://www.npmjs.com/package/@3dstudio/ai-render-mcp), a stdio bridge for clients that only run local servers
 - MCP Registry: `co.3dstudio.app/ai-render`
 - Made by [3Dstudio.co](https://3dstudio.co), an architectural visualization studio since 2014
 
@@ -15,7 +14,7 @@ First look in under 10 seconds. Your first render is free, with no credit card. 
 
 The first time you use it, a browser window asks you to sign in to 3Dstudio.co. Renders are saved in your 3Dstudio.co library.
 
-### Clients that take a remote URL (Claude, Claude Code, Cursor, VS Code, Windsurf)
+### Clients that take a remote URL (Claude, Claude Code, Cline, Cursor, VS Code, Windsurf)
 
 Use the hosted server directly. Nothing to install.
 
@@ -26,6 +25,16 @@ claude mcp add --transport http 3dstudio-ai-render https://app.3dstudio.co/api/m
 ```
 
 **Claude (web and desktop):** Settings > Connectors > Add custom connector, URL `https://app.3dstudio.co/api/mcp/auth`.
+
+**Cline** (`cline_mcp_settings.json`, or MCP Servers > Remote Servers > Streamable HTTP), then click Authenticate
+
+```json
+{
+  "mcpServers": {
+    "3dstudio-ai-render": { "type": "streamableHttp", "url": "https://app.3dstudio.co/api/mcp/auth" }
+  }
+}
+```
 
 **Cursor** (`~/.cursor/mcp.json`)
 
@@ -49,7 +58,7 @@ claude mcp add --transport http 3dstudio-ai-render https://app.3dstudio.co/api/m
 
 ### Clients that run a local command (stdio)
 
-The npm package starts [mcp-remote](https://github.com/geelen/mcp-remote) against the hosted server. It needs Node.js 18 or later.
+[mcp-remote](https://github.com/geelen/mcp-remote) bridges stdio to the hosted server and runs the browser sign-in. It needs Node.js 18 or later.
 
 **Claude Desktop** (`claude_desktop_config.json`)
 
@@ -58,7 +67,7 @@ The npm package starts [mcp-remote](https://github.com/geelen/mcp-remote) agains
   "mcpServers": {
     "3dstudio-ai-render": {
       "command": "npx",
-      "args": ["-y", "@3dstudio/ai-render-mcp"]
+      "args": ["-y", "mcp-remote@0.19.1", "https://app.3dstudio.co/api/mcp/auth"]
     }
   }
 }
@@ -69,10 +78,10 @@ The npm package starts [mcp-remote](https://github.com/geelen/mcp-remote) agains
 ```toml
 [mcp_servers.3dstudio-ai-render]
 command = "npx"
-args = ["-y", "@3dstudio/ai-render-mcp"]
+args = ["-y", "mcp-remote@0.19.1", "https://app.3dstudio.co/api/mcp/auth"]
 ```
 
-Extra arguments are passed on to mcp-remote, for example `--debug`.
+Agents that set this up for a user: see [llms-install.md](llms-install.md).
 
 ### ChatGPT
 
