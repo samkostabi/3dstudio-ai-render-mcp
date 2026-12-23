@@ -5,7 +5,7 @@ photo or a floor plan, and get a render back. Then change it, relight it, show a
 
 - Hosted MCP server: `https://app.3dstudio.co/api/mcp/auth` (streamable HTTP, OAuth 2.1 with PKCE, scope `render`)
 - MCP Registry: `co.3dstudio.app/ai-render`
-- Made by [3Dstudio.co](https://3dstudio.co), an architectural visualization studio since 2014
+- Made by [3Dstudio.co](https://3dstudio.co), an architectural visualization studio since 2013
 
 First look in under 10 seconds. Your first render is free, with no credit card. Paid plans (Lite, Pro, Max) are on
 [app.3dstudio.co/pricing](https://app.3dstudio.co/pricing).
