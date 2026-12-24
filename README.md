@@ -1,10 +1,13 @@
 # 3Dstudio.co AI Render MCP server
 
+[![samkostabi/3dstudio-ai-render-mcp MCP server](https://glama.ai/mcp/servers/samkostabi/3dstudio-ai-render-mcp/badges/score.svg)](https://glama.ai/mcp/servers/samkostabi/3dstudio-ai-render-mcp)
+
 Photoreal architectural renders inside your AI assistant. Send a SketchUp, Revit, Archicad, Rhino or 3ds Max view, a sketch, a room
 photo or a floor plan, and get a render back. Then change it, relight it, show another angle, or animate it.
 
 - Hosted MCP server: `https://app.3dstudio.co/api/mcp/auth` (streamable HTTP, OAuth 2.1 with PKCE, scope `render`)
 - MCP Registry: `co.3dstudio.app/ai-render`
+- Glama: [glama.ai/mcp/servers/samkostabi/3dstudio-ai-render-mcp](https://glama.ai/mcp/servers/samkostabi/3dstudio-ai-render-mcp) (tools, score and related servers)
 - Made by [3Dstudio.co](https://3dstudio.co), an architectural visualization studio since 2013
 
 First look in under 10 seconds. Your first render is free, with no credit card. Paid plans (Lite, Pro, Max) are on
